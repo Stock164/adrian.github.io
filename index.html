@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Portfolio | Técnico Superior en DAM</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --tag-bg: #eff6ff;
+      --tag-text: #1e40af;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --border: #334155;
+      --tag-bg: #0c4a6e;
+      --tag-text: #bae6fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+    }
+
+    nav {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      list-style: none;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    #theme-toggle {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    #theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero {
+      padding: 2.5rem 0 1.5rem;
+    }
+
+    .hero .subtitle {
+      font-size: 1.15rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      transition: background-color 0.2s ease;
+    }
+
+    body.dark .btn {
+      color: #0f172a;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      background-color: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .timeline-item {
+      background-color: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-links a {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.7rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .contact-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#inicio" class="logo">&lt;TuNombre /&gt;</a>
+      <ul class="nav-links">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><button id="theme-toggle" type="button">Modo oscuro</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PRESENTACIÓN -->
+    <section id="inicio" class="hero">
+      <p class="subtitle">Desarrollador de Aplicaciones Multiplataforma (2.º DAM)</p>
+      <h1>Hola, soy Tu Nombre y Apellidos</h1>
+      <p>
+        Estudiante de Desarrollo de Aplicaciones Multiplataforma en <strong>Tu Centro Educativo</strong>,
+        apasionado por crear software limpio, funcional y bien estructurado.
+      </p>
+      <a href="#proyectos" class="btn">Ver mis proyectos</a>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi">
+      <h2>Sobre mí</h2>
+      <div class="card">
+        <p>
+          Me estoy formando como Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM).
+          Me interesa el desarrollo backend, las bases de datos y la creación de aplicaciones móviles y de escritorio.
+        </p>
+        <p style="margin-bottom: 0;">
+          Busco seguir aprendiendo en entornos reales donde aportar iniciativa, capacidad de resolución de problemas y trabajo en equipo.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Gestor de Tareas Multiplataforma</h3>
+          <p>Aplicación de escritorio para organizar tareas con persistencia en base de datos relacional y exportación de informes.</p>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">JDBC</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>App Móvil de Control de Gastos</h3>
+          <p>Aplicación Android para registrar ingresos y gastos mensuales con estadísticas visuales y almacenamiento local.</p>
+          <div class="tags">
+            <span class="tag">Kotlin</span>
+            <span class="tag">Android Studio</span>
+            <span class="tag">SQLite</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>E-Portfolio Personal Web</h3>
+          <p>Sitio web estático responsive publicado en GitHub Pages para presentar mi perfil profesional y proyectos académicos.</p>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Lenguajes y Desarrollo</h3>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Kotlin</span>
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">HTML / CSS / JS</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Herramientas y Competencias</h3>
+          <div class="tags">
+            <span class="tag">Git y GitHub</span>
+            <span class="tag">MySQL / PostgreSQL</span>
+            <span class="tag">Android Studio</span>
+            <span class="tag">Trabajo en equipo</span>
+            <span class="tag">Resolución de problemas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN -->
+    <section id="formacion">
+      <h2>Formación</h2>
+      <div class="timeline-item">
+        <span class="timeline-date">2025 - Actualidad</span>
+        <h3>CFGS Desarrollo de Aplicaciones Multiplataforma (DAM)</h3>
+        <p style="margin-bottom: 0;">Tu Centro Educativo · Tu Ciudad</p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">2023 - 2025</span>
+        <h3>Bachillerato / Ciclo Formativo Anterior</h3>
+        <p style="margin-bottom: 0;">Tu Instituto Anterior · Tu Ciudad</p>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p>Puedes contactar conmigo o revisar mi código a través de los siguientes enlaces:</p>
+      <div class="contact-links">
+        <a href="mailto:tu.correo@ejemplo.com">tu.correo@ejemplo.com</a>
+        <a href="https://github.com/tu-usuario" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/tu-usuario" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Tu Nombre y Apellidos · E-Portfolio DAM</p>
+  </footer>
+
+  <script>
+    // Año automático en el pie de página
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Botón de modo claro / oscuro
+    const toggleBtn = document.getElementById("theme-toggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      toggleBtn.textContent = isDark ? "Modo claro" : "Modo oscuro";
+    });
+  </script>
+
+</body>
+</html>
